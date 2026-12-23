@@ -3,7 +3,12 @@ from telegram import Update, ChatMember
 from telegram.ext import (filters, ApplicationBuilder, ContextTypes, CommandHandler, ConversationHandler,
                           MessageHandler, ChatMemberHandler)
 from UserStatus import UserStatus
-from config import BOT_TOKEN, ADMIN_ID
+
+import os
+
+BOT_TOKEN = os.environ["BOT_TOKEN"]
+ADMIN_ID = int(os.environ["ADMIN_ID"])
+
 import db_connection
 
 logging.basicConfig(
